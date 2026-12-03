@@ -1,0 +1,12 @@
+# Students supervised at Chongqing University, newest first.
+# Names stay in Latin letters in every language, as on the papers.
+# degree: masters | phd.  end: the planned end (year-month).
+
+- name: "Han Lai"
+  degree: masters
+  start: 2024-09
+  end: 2027-08
+  papers:
+    - title: "Ultraviolet Structure of Real-time Gravitational Wave Linear Response in a Resonant Scalar Field"
+      arxiv: "2606.16296"
+      inspire: "3168750"

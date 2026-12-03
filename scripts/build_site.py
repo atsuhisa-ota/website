@@ -126,7 +126,8 @@ GRANT_NUMBER = re.compile(r'\s*\((?=[^)]*\d)[A-Z0-9-]+\)')
 
 
 class Builder:
-    def __init__(self, lang, strings, cv, profile, talks, highlights):
+    def __init__(self, lang, strings, cv, profile, talks, highlights, students):
+        self.students_data = students
         self.lang, self.strings, self.cv, self.profile, self.talks = lang, strings, cv, profile, talks
         self.highlights_data = highlights
 
@@ -255,6 +256,23 @@ class Builder:
                          f'<ul>{lines}</ul><p class="pub-links">{links}</p></article>')
         return '<div class="highlights">' + ''.join(cards) + '</div>'
 
+    def students(self):
+        cards = []
+        for st in self.students_data:
+            start, end = (dt.date(*map(int, str(st[k]).split('-')), 1) for k in ('start', 'end'))
+            papers = ''.join(
+                f'<li><span class="paper-title" lang="en">{esc(p["title"])}</span><span class="pub-links">'
+                f'<a href="https://arxiv.org/abs/{esc(p["arxiv"])}" target="_blank" rel="noopener">arXiv:{esc(p["arxiv"])}</a>'
+                f'<a href="https://inspirehep.net/literature/{esc(p["inspire"])}" target="_blank" rel="noopener">INSPIRE</a>'
+                '</span></li>' for p in st.get('papers', []))
+            cards.append('<article class="card student">'
+                         f'<h3 lang="en">{esc(st["name"])}</h3>'
+                         f'<p class="student-meta">{esc(self.t("students." + st["degree"]))}'
+                         f'<span>{esc(fmt_span(start, end, self.lang, ""))}</span></p>'
+                         + (f'<h4>{esc(self.t("students.papers"))}</h4><ul class="student-papers">{papers}</ul>' if papers else '')
+                         + '</article>')
+        return '<div class="students">' + ''.join(cards) + '</div>'
+
     def langmenu(self):
         root = LANGS[self.lang][2]
         items = []
@@ -314,7 +332,7 @@ class Builder:
     def render(self, template):
         blocks = {
             'positions': self.positions, 'memberships': self.memberships, 'grants': self.grants,
-            'teaching': self.teaching, 'talks': self.talks_block, 'highlights': self.highlights, 'langmenu': self.langmenu,
+            'teaching': self.teaching, 'talks': self.talks_block, 'highlights': self.highlights, 'students': self.students, 'langmenu': self.langmenu,
             'alternates': self.alternates, 'jsonld': self.jsonld, 'fonts': self.fonts, 'js_strings': self.js_strings,
             'updated': lambda: fmt_day(BUILD_DATE, self.lang), 'updated_iso': BUILD_DATE.isoformat,
         }
@@ -334,6 +352,7 @@ def main():
     profile = yaml.safe_load((MYCV / 'data/profile.yaml').read_text(encoding='utf-8'))
     talks = yaml.safe_load((MYCV / 'data/presentations.yaml').read_text(encoding='utf-8'))
     highlights = yaml.safe_load((SRC / 'highlights.yaml').read_text(encoding='utf-8'))
+    students = yaml.safe_load((SRC / 'students.yaml').read_text(encoding='utf-8'))
 
     missing = [f'{k} ({lang})' for k, v in strings.items() for lang in LANGS if lang not in v]
     if missing:
@@ -342,7 +361,7 @@ def main():
     for lang, (_, path, *_rest) in LANGS.items():
         out = ROOT / path
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(Builder(lang, strings, cv, profile, talks, highlights).render(template), encoding='utf-8')
+        out.write_text(Builder(lang, strings, cv, profile, talks, highlights, students).render(template), encoding='utf-8')
         print(f'wrote {path}')
     for w in dict.fromkeys(warnings):
         print('warning:', w)
