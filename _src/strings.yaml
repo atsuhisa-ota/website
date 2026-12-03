@@ -53,6 +53,10 @@ nav.software:
   en: "Software"
   ja: "ソフトウェア"
   zh: "软件"
+nav.students:
+  en: "Students"
+  ja: "学生"
+  zh: "学生"
 nav.recruiting:
   en: "Recruiting"
   ja: "学生募集"
@@ -333,6 +337,22 @@ talks.recording:
   ja: "録画"
   zh: "录像"
 
+students.title:
+  en: "Students"
+  ja: "指導学生"
+  zh: "指导学生"
+students.masters:
+  en: "Master's student"
+  ja: "修士課程"
+  zh: "硕士研究生"
+students.phd:
+  en: "PhD student"
+  ja: "博士課程"
+  zh: "博士研究生"
+students.papers:
+  en: "Papers together"
+  ja: "共著論文"
+  zh: "合作论文"
 software.title:
   en: "Software"
   ja: "ソフトウェア"
