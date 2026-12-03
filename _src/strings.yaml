@@ -175,6 +175,10 @@ recruit.p2:
   en: "Passing the graduate entrance examination is the minimum requirement."
   ja: "大学院入試に合格することが最低条件です。"
   zh: "通过研究生入学考试是最基本的条件。"
+recruit.lang:
+  en: "Courses at the School of Physics are basically taught in Chinese, so international applicants need native-level Chinese."
+  ja: "物理学院の講義は基本的に中国語で開講されるため、留学希望者は中国語がネイティブレベルである必要があります。"
+  zh: "物理学院的课程基本以中文授课，因此留学生申请者须具备母语水平的中文能力。"
 recruit.p3:
   en: "Details will be discussed in an interview."
   ja: "詳細は面接でお話しします。"
