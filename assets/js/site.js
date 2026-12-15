@@ -1,31 +1,8 @@
 /*
-    Small interactions: color theme toggle, email link, and highlighting
+    Small interactions: email link, language menu, and highlighting
     the current section in the navigation.
 */
 (function () {
-    var root = document.documentElement;
-
-    // Theme toggle ---------------------------------------------------------
-    var toggle = document.querySelector('.theme-toggle');
-    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-
-    function currentTheme() {
-        return root.dataset.theme || (prefersDark.matches ? 'dark' : 'light');
-    }
-
-    function syncToggle() {
-        var dark = currentTheme() === 'dark';
-        root.dataset.theme = currentTheme();
-        toggle.setAttribute('aria-pressed', String(dark));
-    }
-
-    toggle.addEventListener('click', function () {
-        root.dataset.theme = currentTheme() === 'dark' ? 'light' : 'dark';
-        try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
-        syncToggle();
-    });
-    syncToggle();
-
     // Email: assembled here so the address is not in the HTML source ------
     document.querySelectorAll('[data-user][data-domain]').forEach(function (link) {
         var address = link.dataset.user + '@' + link.dataset.domain;

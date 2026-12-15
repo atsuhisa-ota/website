@@ -20,10 +20,6 @@ ui.main_nav:
   en: "Main"
   ja: "メインメニュー"
   zh: "主导航"
-ui.theme:
-  en: "Toggle dark mode"
-  ja: "ダークモードの切り替え"
-  zh: "切换深色模式"
 ui.language:
   en: "Language"
   ja: "言語"
