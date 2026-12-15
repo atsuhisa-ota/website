@@ -12,6 +12,7 @@ import html
 import json
 import re
 import sys
+import urllib.parse
 from pathlib import Path
 
 import yaml
@@ -26,10 +27,14 @@ LANGS = {
     'ja': ('ja', 'ja/index.html', '../', '日本語', '日本語'),
     'zh': ('zh-Hans', 'zh/index.html', '../', '简体中文', '中文'),
 }
+# DotGothic16 (pixel font) lacks many simplified Chinese characters, so the Chinese page
+# loads it only for ASCII and the name; Chinese text then stays in one (normal) font.
+PIXEL_ZH_TEXT = ''.join(chr(c) for c in range(0x20, 0x7f)) + '太田敦久・'
 FONTS = {
-    'en': 'family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700',
-    'ja': 'family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&family=M+PLUS+Rounded+1c:wght@400;500;700',
-    'zh': 'family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700',
+    'en': ['family=DotGothic16&family=Nunito:wght@400;600;700'],
+    'ja': ['family=DotGothic16&family=Nunito:wght@400;600;700&family=M+PLUS+Rounded+1c:wght@400;500;700'],
+    'zh': ['family=Nunito:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700',
+           'family=DotGothic16&text=' + urllib.parse.quote(PIXEL_ZH_TEXT, safe='')],
 }
 MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
 SITE_URL = 'https://atsuhisa-ota.github.io/website/'
@@ -120,7 +125,7 @@ def talk_date(t, lang):
 
 # Blocks ----------------------------------------------------------------------
 
-PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>'
+PLAY = '<svg viewBox="0 0 12 12" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/></svg>'
 FULLWIDTH_NUMBER = re.compile(r'（(?=[^）]*\d)[A-Z0-9-]+）')
 GRANT_NUMBER = re.compile(r'\s*\((?=[^)]*\d)[A-Z0-9-]+\)')
 
@@ -282,9 +287,7 @@ class Builder:
             items.append(f'<li><a href="{href}" hreflang="{hl}" lang="{hl}" data-lang-link{current}>{label}</a></li>')
         return ('<details class="lang-menu">'
                 f'<summary aria-label="{esc(self.t("ui.language"))}">'
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
-                'aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9'
-                'c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>'
+                '<svg viewBox="0 0 12 12" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="11" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="3" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="9" y="10" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="5" y="11" width="1" height="1"/><rect x="6" y="11" width="1" height="1"/><rect x="7" y="11" width="1" height="1"/></svg>'
                 f'<span>{LANGS[self.lang][4]}</span></summary>'
                 f'<ul>{"".join(items)}</ul></details>')
 
@@ -323,7 +326,8 @@ class Builder:
                 + json.dumps(data, ensure_ascii=False) + '</script>')
 
     def fonts(self):
-        return (f'    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{FONTS[self.lang]}&display=swap">')
+        return '\n'.join(f'    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{q}&display=swap">'
+                         for q in FONTS[self.lang])
 
     def js_strings(self):
         keys = {k[3:]: v[self.lang] for k, v in self.strings.items() if k.startswith('js.')}
