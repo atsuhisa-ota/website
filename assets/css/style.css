@@ -416,7 +416,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.
 .timeline li:first-child::before { opacity: 1; }
 .timeline .when { color: var(--muted); font-size: .92rem; padding-top: 1px; }
 .timeline .what { font-weight: 700; }
-.timeline .where { display: block; font-weight: 400; color: var(--muted); }
+.timeline .where, .plain-list .where { display: block; font-weight: 400; color: var(--muted); }
 
 .plain-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
 .plain-list .when { display: block; color: var(--muted); font-size: .92rem; }
