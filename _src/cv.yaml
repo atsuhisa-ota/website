@@ -43,6 +43,10 @@ teaching:
   "Physics B and C (university-wide physics problem sessions), Tokyo Institute of Technology": {zh: "物理学B、C（全校基础物理习题课），东京工业大学"}
   "Academic Presentation (graduate), Tokyo Institute of Technology": {zh: "学术演讲（研究生课程），东京工业大学"}
 
+# Venues of the workshops organized (the workshop names stay in English)
+organizing_places:
+  "Chongqing University": {ja: "重慶大学", zh: "重庆大学"}
+
 # Short labels after each item
 tags:
   "PI": {ja: "研究代表者", zh: "主持"}

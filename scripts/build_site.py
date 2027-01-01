@@ -204,6 +204,18 @@ class Builder:
                         + self.tag(role) + ''.join(self.tag(e, soft=True) for e in extras if e) + '</li>')
         return '<ul class="plain-list">' + ''.join(rows) + '</ul>'
 
+    def organizing(self):
+        """Workshops organized. Names stay in English; co-organizers are not listed."""
+        rows = []
+        items = sorted(self.profile['activities']['organizing'], key=lambda o: o['date']['start'], reverse=True)
+        for o in items:
+            name, _, detail = o['en'].partition(' (')
+            place = detail.rstrip(')').split(';')[0].strip()
+            where = f'<span class="where">{esc(self.tr("organizing_places", place))}</span>' if place else ''
+            when = fmt_period(o['date']['start'], o['date']['end'], self.lang)
+            rows.append(f'<li><span class="when">{esc(when)}</span>{esc(name)}{where}</li>')
+        return '<ul class="plain-list">' + ''.join(rows) + '</ul>'
+
     def talks_block(self):
         out = ['<div class="talk-groups">']
         for key in ('invited', 'contributed', 'domestic', 'seminar'):
@@ -336,7 +348,7 @@ class Builder:
     def render(self, template):
         blocks = {
             'positions': self.positions, 'memberships': self.memberships, 'grants': self.grants,
-            'teaching': self.teaching, 'talks': self.talks_block, 'highlights': self.highlights, 'students': self.students, 'langmenu': self.langmenu,
+            'teaching': self.teaching, 'organizing': self.organizing, 'talks': self.talks_block, 'highlights': self.highlights, 'students': self.students, 'langmenu': self.langmenu,
             'alternates': self.alternates, 'jsonld': self.jsonld, 'fonts': self.fonts, 'js_strings': self.js_strings,
             'updated': lambda: fmt_day(BUILD_DATE, self.lang), 'updated_iso': BUILD_DATE.isoformat,
         }

@@ -279,6 +279,10 @@ cv.teaching:
   en: "Teaching"
   ja: "教育歴"
   zh: "教学经历"
+cv.organizing:
+  en: "Workshop organization"
+  ja: "研究会の世話人"
+  zh: "学术会议组织"
 cv.languages:
   en: "Languages"
   ja: "言語"
